@@ -1,13 +1,11 @@
 def split_table(text, size=500):
-    """Split a Markdown table into pieces of about `size` characters. Every piece keeps the header."""
+    """Split a Markdown table into pieces of about `size` characters."""
     lines = text.strip().splitlines()
-    header, rows = lines[:2], lines[2:]
-    pieces, current = [], []
-    for row in rows:
-        if current and len("\n".join(header + current + [row])) > size:
-            pieces.append("\n".join(header + current))
-            current = []
-        current.append(row)
-    if current:
-        pieces.append("\n".join(header + current))
+    pieces, buf = [], lines[:2]
+    for row in lines[2:]:
+        if len("\n".join(buf + [row])) > size + 20:
+            pieces.append("\n".join(buf))
+            buf = []
+        buf.append(row)
+    pieces.append("\n".join(buf))
     return pieces
